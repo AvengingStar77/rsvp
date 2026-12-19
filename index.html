@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clara &amp; Facu · RSVP</title>
+<link rel="icon" href="seal.png">
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate: #232a33;
+    --slate-2: #4a525c;
+    --sage: #5e7f4f;
+    --sage-soft: #e7eee2;
+    --paper: #fbfaf7;
+    --line: #dcdfd8;
+    --error: #a3452f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--slate); }
+  body { font-family: 'Jost', system-ui, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 28px 20px 56px; }
+  .lang { text-align: right; font-size: 13px; letter-spacing: .06em; }
+  .lang a { color: var(--slate-2); text-decoration: none; border-bottom: 1px solid var(--line); cursor: pointer; }
+  header { text-align: center; margin: 8px 0 28px; }
+  header img { width: 104px; height: 104px; display: block; margin: 0 auto 18px; }
+  .eyebrow { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--sage); font-size: 22px; margin: 0; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 46px; line-height: 1.1; margin: 4px 0 6px; }
+  .rule { width: 56px; height: 1px; background: var(--sage); margin: 18px auto; border: 0; }
+  .when { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; margin: 0; }
+  .where { font-family: 'Cormorant Garamond', serif; font-size: 19px; color: var(--slate-2); margin: 2px 0 0; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px 20px; box-shadow: 0 1px 2px rgba(35,42,51,.04); }
+  .greet { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; margin: 0 0 4px; }
+  .lead { color: var(--slate-2); margin: 0 0 20px; }
+  .person { border-top: 1px solid var(--line); padding: 16px 0; }
+  .person:first-of-type { border-top: 0; padding-top: 4px; }
+  .pname { font-weight: 500; font-size: 17px; margin-bottom: 10px; }
+  .pname small { font-weight: 400; color: var(--slate-2); font-size: 13px; margin-left: 6px; }
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choice button { font: inherit; font-size: 15px; padding: 11px 8px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--slate); cursor: pointer; transition: all .15s; }
+  .choice button:hover { border-color: var(--slate-2); }
+  .choice button.on.yes { background: var(--sage); border-color: var(--sage); color: #fff; }
+  .choice button.on.no { background: var(--slate); border-color: var(--slate); color: #fff; }
+  .field { margin-top: 10px; }
+  .field label { display: block; font-size: 13px; color: var(--slate-2); margin-bottom: 4px; }
+  select, input[type=text], textarea { width: 100%; font: inherit; font-size: 16px; color: var(--slate); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  select:focus, input:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--sage); outline-offset: 1px; }
+  textarea { min-height: 84px; resize: vertical; }
+  .soon { margin: 18px 0 4px; padding: 14px 16px; background: var(--sage-soft); border-radius: 10px; color: var(--slate); font-size: 15px; }
+  .soon strong { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; display: block; color: var(--sage); }
+  .notes { margin-top: 20px; }
+  .submit { width: 100%; margin-top: 20px; font: inherit; font-weight: 500; letter-spacing: .04em; font-size: 16px; padding: 14px; border: 0; border-radius: 10px; background: var(--slate); color: #fff; cursor: pointer; }
+  .submit[disabled] { opacity: .6; cursor: default; }
+  .msg { margin-top: 12px; font-size: 14px; color: var(--error); min-height: 1em; }
+  .done { text-align: center; padding: 30px 20px; }
+  .done h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px; margin: 0 0 8px; }
+  .done p { color: var(--slate-2); margin: 6px 0; }
+  .link { background: none; border: 0; color: var(--sage); font: inherit; text-decoration: underline; cursor: pointer; margin-top: 12px; }
+  .meta { text-align: center; font-size: 13px; color: var(--slate-2); margin-top: 18px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lang"><a id="langToggle"></a></div>
+  <header>
+    <img id="seal" alt="">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1>Clara &amp; Facu</h1>
+    <hr class="rule">
+    <p class="when" id="when"></p>
+    <p class="where">Greenhills Country House Hotel, St Peter, Jersey</p>
+  </header>
+  <main id="main"></main>
+  <p class="meta" id="meta"></p>
+</div>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbxH_6F6EdnFNF2EypwUDz8EH9SUrTDm37a_XA-fZNfvXVRFZibebER4oVe1l9KeCUjgqg/exec';
+var params = new URLSearchParams(location.search);
+var DATA = { code: (params.get('g') || '').toLowerCase().replace(/[^a-z0-9]/g, ''), group: null, menu: [],
+  langOverride: /^(en|es)$/.test(params.get('lang') || '') ? params.get('lang') : '', phone: '07797 924776', seal: '' };
+
+var T = {
+  en: {
+    toggle: 'Español',
+    eyebrow: 'Then and now, 20 years',
+    when: 'Saturday, 20 February 2027 · 5 pm',
+    hello: function (n) { return 'Dear ' + n + ','; },
+    lead: function (many) { return many ? 'Will you be joining us? Please let us know for each person.' : 'Will you be joining us? Please let us know.'; },
+    yes: 'Attending', no: "Can't make it",
+    kid: 'child', baby: 'baby',
+    plusOne: "Guest's name (optional)",
+    dish: 'Menu choice', choose: 'Choose a dish', noMeal: 'No meal needed',
+    soonTitle: 'Menu coming soon',
+    soon: "Once the menu is ready you'll be able to choose a dish for each person, using this same link.",
+    soonAdultsTitle: "Adults' menu coming soon",
+    soonAdults: "The children can choose their meal now. Once the adults' menu is ready, you'll be able to choose it using this same link.",
+    courses: { starter: 'Starter', main: 'Main course', dessert: 'Dessert' },
+    cookLabel: 'How would you like it cooked?', cookChoose: 'Choose',
+    doneness: { 'Rare': 'Rare', 'Medium rare': 'Medium rare', 'Medium': 'Medium', 'Medium well': 'Medium well', 'Well done': 'Well done' },
+    note: 'Allergies, dietary needs or a note for us (optional)',
+    send: 'Send reply', update: 'Update reply', sending: 'Sending…',
+    needAll: 'Please choose Attending or Can\u2019t make it for everyone.',
+    needDish: 'Please choose the meal for everyone attending.',
+    error: function (p) { return 'Something went wrong. Please try again, or message us on ' + p + '.'; },
+    thanksYes: 'Thank you!', thanksYesSub: "We can't wait to celebrate with you.",
+    thanksNo: 'Thank you for letting us know', thanksNoSub: "We'll miss you, and we'll raise a glass to you.",
+    later: 'You can change your reply any time using this same link.',
+    edit: 'Change my reply',
+    last: function (d) { return 'Last reply received ' + d + '.'; },
+    badTitle: "We couldn't find your invitation",
+    bad: function (p) { return 'Please scan the QR code on your invitation again, or message us on ' + p + '.'; },
+    and: ' & '
+  },
+  es: {
+    toggle: 'English',
+    eyebrow: 'Antes y ahora, 20 años',
+    when: 'Sábado 20 de febrero de 2027 · 17 h',
+    hello: function (n) { return '¡Hola, ' + n + '!'; },
+    lead: function (many) { return many ? '¿Nos acompañan? Contanos quién viene.' : '¿Nos acompañás? Contanos si venís.'; },
+    yes: 'Asiste', no: 'No puede',
+    kid: 'chico/a', baby: 'bebé',
+    plusOne: 'Nombre del acompañante (opcional)',
+    dish: 'Menú', choose: 'Elegí un plato', noMeal: 'No necesita menú',
+    soonTitle: 'El menú está por salir',
+    soon: 'Cuando esté listo vas a poder elegir un plato para cada persona, con este mismo link.',
+    soonAdultsTitle: 'El menú de adultos está por salir',
+    soonAdults: 'Los chicos ya pueden elegir su menú. Cuando esté listo el de adultos, vas a poder elegirlo con este mismo link.',
+    courses: { starter: 'Entrada', main: 'Plato principal', dessert: 'Postre' },
+    cookLabel: '¿Qué punto de cocción preferís?', cookChoose: 'Elegí',
+    doneness: { 'Rare': 'Jugoso', 'Medium rare': 'A punto, tirando a jugoso', 'Medium': 'A punto', 'Medium well': 'A punto, tirando a cocido', 'Well done': 'Bien cocido' },
+    note: 'Alergias, restricciones alimentarias o un mensaje para nosotros (opcional)',
+    send: 'Enviar respuesta', update: 'Actualizar respuesta', sending: 'Enviando…',
+    needAll: 'Marcá para cada persona si asiste o no.',
+    needDish: 'Elegí el menú de cada persona que asiste.',
+    error: function (p) { return 'Algo salió mal. Probá de nuevo o escribinos al ' + p + '.'; },
+    thanksYes: '¡Gracias!', thanksYesSub: 'Nos morimos de ganas de festejar juntos.',
+    thanksNo: 'Gracias por avisarnos', thanksNoSub: 'Te vamos a extrañar, y vamos a brindar por vos.',
+    later: 'Podés cambiar tu respuesta cuando quieras con este mismo link.',
+    edit: 'Cambiar mi respuesta',
+    last: function (d) { return 'Última respuesta recibida el ' + d + '.'; },
+    badTitle: 'No encontramos tu invitación',
+    bad: function (p) { return 'Probá escanear de nuevo el código QR de tu invitación, o escribinos al ' + p + '.'; },
+    and: ' y '
+  }
+};
+
+var g = null;
+var lang = DATA.langOverride || (/^es/i.test(navigator.language || '') ? 'es' : 'en');
+var state = null;
+
+function el(tag, attrs, kids) {
+  var n = document.createElement(tag);
+  attrs = attrs || {};
+  for (var k in attrs) {
+    if (k === 'text') n.textContent = attrs[k];
+    else if (k === 'cls') n.className = attrs[k];
+    else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), attrs[k]);
+    else n.setAttribute(k, attrs[k]);
+  }
+  (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+  return n;
+}
+
+function joinNames(names, t) {
+  if (names.length <= 1) return names.join('');
+  return names.slice(0, -1).join(', ') + t.and + names[names.length - 1];
+}
+
+function isKid(p) { return /yes|baby/i.test(p.kid); }
+function isBaby(p) { return /baby/i.test(p.kid); }
+
+var COURSES = ['starter', 'main', 'dessert'];
+
+function dishesFor(p, course) {
+  return DATA.menu.filter(function (m) {
+    return (!course || m.course === course) &&
+      (m.who === 'everyone' || (m.who === 'kids' ? isKid(p) : !isKid(p)));
+  });
+}
+
+var DONENESS = ['Rare', 'Medium rare', 'Medium', 'Medium well', 'Well done'];
+
+function needsCook(course, dish) {
+  return DATA.menu.some(function (m) { return m.course === course && m.en === dish && m.cook; });
+}
+
+function coursesFor(p) {
+  return COURSES.filter(function (c) { return dishesFor(p, c).length > 0; });
+}
+
+function initState() {
+  state = {
+    note: g.note || '',
+    people: g.people.map(function (p) {
+      return {
+        key: p.key,
+        attending: p.reply === 'Attending' ? 'yes' : p.reply === 'Not attending' ? 'no' : '',
+        menu: Object.assign({}, p.menu || {}),
+        givenName: p.givenName || ''
+      };
+    })
+  };
+}
+
+function renderChrome() {
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  document.getElementById('seal').src = 'seal.png';
+  document.getElementById('eyebrow').textContent = t.eyebrow;
+  document.getElementById('when').textContent = t.when;
+  var tog = document.getElementById('langToggle');
+  tog.textContent = t.toggle;
+  tog.onclick = function () { lang = lang === 'en' ? 'es' : 'en'; render(); };
+}
+
+function render(view) {
+  renderChrome();
+  var t = T[lang];
+  var main = document.getElementById('main');
+  main.innerHTML = '';
+  document.getElementById('meta').textContent = '';
+
+  if (!g) {
+    main.appendChild(el('div', { cls: 'card done' }, [
+      el('h2', { text: t.badTitle }),
+      el('p', { text: t.bad(DATA.phone) })
+    ]));
+    return;
+  }
+
+  if (view === 'done') {
+    var anyYes = state.people.some(function (p) { return p.attending === 'yes'; });
+    main.appendChild(el('div', { cls: 'card done' }, [
+      el('h2', { text: anyYes ? t.thanksYes : t.thanksNo }),
+      el('p', { text: anyYes ? t.thanksYesSub : t.thanksNoSub }),
+      el('p', { text: t.later }),
+      el('button', { cls: 'link', text: t.edit, onclick: function () { render(); } })
+    ]));
+    return;
+  }
+
+  var names = g.people.filter(function (p) { return !p.plusOne; }).map(function (p) { return p.name; });
+  var many = g.people.length > 1;
+  var withMenu = g.people.filter(function (p) { return coursesFor(p).length > 0; }).length;
+  var card = el('div', { cls: 'card' });
+  card.appendChild(el('p', { cls: 'greet', text: t.hello(joinNames(names, t)) }));
+  card.appendChild(el('p', { cls: 'lead', text: t.lead(many) }));
+
+  g.people.forEach(function (p, i) {
+    var s = state.people[i];
+    var tag = isBaby(p) ? t.baby : isKid(p) ? t.kid : '';
+    var shownName = p.plusOne ? (s.givenName || p.name) : p.name;
+    var box = el('div', { cls: 'person' });
+    box.appendChild(el('div', { cls: 'pname' }, [document.createTextNode(shownName), tag ? el('small', { text: tag }) : null]));
+
+    var yes = el('button', { type: 'button', cls: 'yes' + (s.attending === 'yes' ? ' on' : ''), text: t.yes,
+      'aria-pressed': s.attending === 'yes' ? 'true' : 'false',
+      onclick: function () { s.attending = 'yes'; render(); } });
+    var no = el('button', { type: 'button', cls: 'no' + (s.attending === 'no' ? ' on' : ''), text: t.no,
+      'aria-pressed': s.attending === 'no' ? 'true' : 'false',
+      onclick: function () { s.attending = 'no'; render(); } });
+    box.appendChild(el('div', { cls: 'choice' }, [yes, no]));
+
+    if (p.plusOne) {
+      var inp = el('input', { type: 'text', id: 'name' + i, maxlength: '80', autocomplete: 'off' });
+      inp.value = s.givenName;
+      inp.addEventListener('input', function () { s.givenName = inp.value; });
+      box.appendChild(el('div', { cls: 'field' }, [el('label', { 'for': 'name' + i, text: t.plusOne }), inp]));
+    }
+
+    if (s.attending === 'yes') {
+      coursesFor(p).forEach(function (c) {
+        var sel = el('select', { id: 'dish' + i + c });
+        sel.appendChild(el('option', { value: '', text: t.choose }));
+        dishesFor(p, c).forEach(function (m) { sel.appendChild(el('option', { value: m.en, text: m[lang] })); });
+        if (isBaby(p)) sel.appendChild(el('option', { value: 'none', text: t.noMeal }));
+        sel.value = s.menu[c] || '';
+        if (sel.value !== (s.menu[c] || '')) s.menu[c] = '';
+        sel.addEventListener('change', function () { s.menu[c] = sel.value; render(); });
+        box.appendChild(el('div', { cls: 'field' }, [el('label', { 'for': 'dish' + i + c, text: t.courses[c] }), sel]));
+        if (needsCook(c, s.menu[c])) {
+          var cs = el('select', { id: 'cook' + i + c });
+          cs.appendChild(el('option', { value: '', text: t.cookChoose }));
+          DONENESS.forEach(function (d) { cs.appendChild(el('option', { value: d, text: t.doneness[d] })); });
+          cs.value = s.menu[c + 'Cook'] || '';
+          cs.addEventListener('change', function () { s.menu[c + 'Cook'] = cs.value; });
+          box.appendChild(el('div', { cls: 'field' }, [el('label', { 'for': 'cook' + i + c, text: t.cookLabel }), cs]));
+        }
+      });
+    }
+    card.appendChild(box);
+  });
+
+  if (withMenu < g.people.length) {
+    var partial = withMenu > 0;
+    card.appendChild(el('div', { cls: 'soon' }, [
+      el('strong', { text: partial ? t.soonAdultsTitle : t.soonTitle }),
+      document.createTextNode(partial ? t.soonAdults : t.soon)]));
+  }
+
+  var ta = el('textarea', { id: 'note', maxlength: '1000' });
+  ta.value = state.note;
+  ta.addEventListener('input', function () { state.note = ta.value; });
+  card.appendChild(el('div', { cls: 'field notes' }, [el('label', { 'for': 'note', text: t.note }), ta]));
+
+  var msg = el('div', { cls: 'msg', role: 'alert' });
+  var btn = el('button', { type: 'button', cls: 'submit', text: g.updated ? t.update : t.send });
+  btn.addEventListener('click', function () { submit(btn, msg); });
+  card.appendChild(btn);
+  card.appendChild(msg);
+  main.appendChild(card);
+
+  if (g.updated) document.getElementById('meta').textContent = t.last(g.updated);
+}
+
+function submit(btn, msg) {
+  var t = T[lang];
+  msg.textContent = '';
+  if (state.people.some(function (p) { return !p.attending; })) { msg.textContent = t.needAll; return; }
+  var missing = state.people.some(function (s, i) {
+    return s.attending === 'yes' && coursesFor(g.people[i]).some(function (c) {
+      return !s.menu[c] || (needsCook(c, s.menu[c]) && !s.menu[c + 'Cook']);
+    });
+  });
+  if (missing) { msg.textContent = t.needDish; return; }
+  btn.disabled = true;
+  btn.textContent = t.sending;
+  fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ code: DATA.code, payload: state }) })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (!res || !res.ok) throw new Error('save failed');
+      g.updated = res.updated || g.updated;
+      g.people.forEach(function (p, i) {
+        var s = state.people[i];
+        p.reply = s.attending === 'yes' ? 'Attending' : 'Not attending';
+        p.menu = Object.assign({}, s.menu);
+        p.givenName = s.givenName;
+      });
+      g.note = state.note;
+      render('done');
+      window.scrollTo(0, 0);
+    })
+    .catch(function () {
+      btn.disabled = false;
+      btn.textContent = g.updated ? t.update : t.send;
+      msg.textContent = t.error(DATA.phone);
+    });
+}
+
+function showLoading() {
+  renderChrome();
+  document.getElementById('main').innerHTML = '';
+  document.getElementById('main').appendChild(el('div', { cls: 'card done' }, [el('p', { text: lang === 'es' ? 'Cargando tu invitación…' : 'Loading your invitation…' })]));
+}
+
+function load(attempt) {
+  if (!DATA.code) { render(); return; }
+  showLoading();
+  fetch(API + '?api=1&g=' + encodeURIComponent(DATA.code))
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      g = res.group; DATA.menu = res.menu || [];
+      if (g && !DATA.langOverride) lang = g.language;
+      if (g) initState();
+      render();
+    })
+    .catch(function () {
+      if (attempt < 2) { setTimeout(function () { load(attempt + 1); }, 1500); return; }
+      render();
+    });
+}
+load(0);
+</script>
+</body>
+</html>
