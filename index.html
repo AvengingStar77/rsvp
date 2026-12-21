@@ -51,6 +51,7 @@
   .soon { margin: 18px 0 4px; padding: 14px 16px; background: var(--sage-soft); border-radius: 10px; color: var(--slate); font-size: 15px; }
   .soon strong { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; display: block; color: var(--sage); }
   .notes { margin-top: 20px; }
+  .soon.adults { margin: -4px 0 18px; }
   .submit { width: 100%; margin-top: 20px; font: inherit; font-weight: 500; letter-spacing: .04em; font-size: 16px; padding: 14px; border: 0; border-radius: 10px; background: var(--slate); color: #fff; cursor: pointer; }
   .submit[disabled] { opacity: .6; cursor: default; }
   .msg { margin-top: 12px; font-size: 14px; color: var(--error); min-height: 1em; }
@@ -96,6 +97,7 @@ var T = {
     dish: 'Menu choice', choose: 'Choose a dish', noMeal: 'No meal needed',
     soonTitle: 'Menu coming soon',
     soon: "Once the menu is ready you'll be able to choose a dish for each person, using this same link.",
+    adultsOnly: 'Please note that this invitation is for adults only, as space at the venue is limited. Thank you for understanding.',
     soonAdultsTitle: "Adults' menu coming soon",
     soonAdults: "The children can choose their meal now. Once the adults' menu is ready, you'll be able to choose it using this same link.",
     courses: { starter: 'Starter', main: 'Main course', dessert: 'Dessert' },
@@ -127,6 +129,7 @@ var T = {
     dish: 'Menú', choose: 'Elegí un plato', noMeal: 'No necesita menú',
     soonTitle: 'El menú está por salir',
     soon: 'Cuando esté listo vas a poder elegir un plato para cada persona, con este mismo link.',
+    adultsOnly: 'Tené en cuenta que esta invitación es solo para adultos, porque el lugar tiene capacidad limitada. ¡Gracias por entender!',
     soonAdultsTitle: 'El menú de adultos está por salir',
     soonAdults: 'Los chicos ya pueden elegir su menú. Cuando esté listo el de adultos, vas a poder elegirlo con este mismo link.',
     courses: { starter: 'Entrada', main: 'Plato principal', dessert: 'Postre' },
@@ -249,6 +252,7 @@ function render(view) {
   var card = el('div', { cls: 'card' });
   card.appendChild(el('p', { cls: 'greet', text: t.hello(joinNames(names, t)) }));
   card.appendChild(el('p', { cls: 'lead', text: t.lead(many) }));
+  if (g.adultsOnly) card.appendChild(el('div', { cls: 'soon adults' }, [document.createTextNode(t.adultsOnly)]));
 
   g.people.forEach(function (p, i) {
     var s = state.people[i];
